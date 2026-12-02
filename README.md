@@ -7,17 +7,32 @@ This project continues the supernova Hubble-diagram work from Assignment 2. The 
 ## Repository layout
 
 ```text
-.
-├── README.md
-├── requirements.txt
-├── data/raw/                 # downloaded public data; do not commit
-├── figures/                  # final student figures
+Project-II/
+├── README.md                                  # Project overview and setup
+├── requirements.txt                           # Python dependencies
+├── .gitignore
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── notebooks/
 │   └── project2_pantheon_bayesian_cosmology.ipynb
-├── outputs/                  # chain and result files
 ├── scripts/
-│   └── run_pantheon_inference.py
-└── _instructor_only/         # solution notebook, script, figures, outputs
+│   └── run_pantheon_inference.py                # Runs the analysis from the command line
+├── data/
+│   └── raw/                                   # Downloaded Pantheon+ inputs
+│       ├── Pantheon+SH0ES.dat
+│       └── Pantheon+SH0ES_STAT+SYS.cov
+├── figures/                                    # Generated plots
+│   ├── pantheon_burnin_traces.png
+│   ├── pantheon_covariance.png
+│   ├── pantheon_hubble_diagram.png
+│   ├── pantheon_mcmc_diagnostics.png
+│   ├── pantheon_posterior.png
+│   └── pantheon_posterior_predictive.png
+└── outputs/                                    # Generated samples and summaries
+    ├── pantheon_chain_diagnostics.csv
+    ├── pantheon_parameter_summary.csv
+    ├── pantheon_posterior_samples.npz
+    └── pantheon_prior_sensitivity.csv
 ```
 
 ## Setup
@@ -116,3 +131,15 @@ The notebook is the guided analysis. The script is a separate reproducibility de
 ## Submission
 
 Keep the repository private in the course organization. Make meaningful commits and submit a pull request from `submission` into `main`.
+
+## Note on Use of AI
+
+There were several aspects of this project that I completed with the assistance of AI. 
+
+- Throughout the notebook, I utilized the Codex extension of VS code to idenitfy typos and syntax errors. 
+
+- There were also places such as in part 6 and 7 where I used AI suggestions to reduce runtime such as by utilizing solve_triangular and in making the csv files.
+
+- I referenced ChatGPT for several conceptual questions, such as to understand the delta AIC proceudre and the split-rhat process. Furthermore, I had some confusion around the implementation of the walker spread in part 6. I asked Codex for suggestions on how to implement.
+
+- Finally, I had some difficulty translating the notebook to a standalone script and accepted Codex suggestions. 
